@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Cookies - Arthur</title>
+</head>
+<body>
+
+<header class="header">
+  <h1>🍪 Cookies do Arthur</h1>
+  <button id="themeToggle" class="theme-toggle">🌙</button>
+</header>
+
+<section class="product fade-in">
+  <div class="product-card hover-lift">
+
+    <img src="images/cookie.jpg" class="cookie-img">
+
+    <h2>Cookie artesanal</h2>
+    <p class="price">R$ 8,00</p>
+
+    <p class="desc">
+      Cookie caseiro feito no dia, massa amanteigada e recheio generoso.
+      Escolha seu sabor favorito abaixo 👇
+    </p>
+
+    <!-- Brigadeiro -->
+    <h3>🍫 Brigadeiro</h3>
+    <div class="counter">
+      <button onclick="changeQty('brigadeiro', -1)">-</button>
+      <span id="brigadeiro">0</span>
+      <button onclick="changeQty('brigadeiro', 1)">+</button>
+    </div>
+
+    <!-- Nutella -->
+    <h3>🥄 Nutella</h3>
+    <div class="counter">
+      <button onclick="changeQty('nutella', -1)">-</button>
+      <span id="nutella">0</span>
+      <button onclick="changeQty('nutella', 1)">+</button>
+    </div>
+
+    <button class="buy-btn pulse" onclick="comprar()">Comprar no WhatsApp</button>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <a href="index.html">← Voltar</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
