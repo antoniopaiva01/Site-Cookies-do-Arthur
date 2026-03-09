@@ -1,55 +1,50 @@
-// DARK MODE
 const btn = document.getElementById("themeToggle");
+const currentTheme = localStorage.getItem("theme");
+
+// Lógica de tema baseada em texto em vez de emoji
+if (currentTheme === "dark") {
+  document.body.classList.add("dark");
+  if(btn) btn.innerText = "Light";
+}
 
 if (btn) {
-  if (localStorage.getItem("theme") === "light") {
-    document.body.classList.add("light");
-    btn.innerText = "☀️";
-  }
-
   btn.addEventListener("click", () => {
-    document.body.classList.toggle("light");
-
-    if (document.body.classList.contains("light")) {
-      localStorage.setItem("theme", "light");
-      btn.innerText = "☀️";
+    document.body.classList.toggle("dark");
+    let theme = "light";
+    
+    if (document.body.classList.contains("dark")) {
+      theme = "dark";
+      btn.innerText = "Light";
     } else {
-      localStorage.setItem("theme", "dark");
-      btn.innerText = "🌙";
+      btn.innerText = "Dark";
     }
+    
+    localStorage.setItem("theme", theme);
   });
 }
 
-// CONTADORES
-let brigadeiro = 0;
-let nutella = 0;
+const pedidos = {
+  brigadeiro: 0,
+  nutella: 0
+};
 
 function changeQty(tipo, delta) {
-  if (tipo === "brigadeiro") {
-    brigadeiro = Math.max(0, brigadeiro + delta);
-    document.getElementById("brigadeiro").innerText = brigadeiro;
-  } else {
-    nutella = Math.max(0, nutella + delta);
-    document.getElementById("nutella").innerText = nutella;
-  }
+  pedidos[tipo] = Math.max(0, pedidos[tipo] + delta);
+  document.getElementById(tipo).innerText = pedidos[tipo];
 }
 
-// WHATSAPP
 function comprar() {
-  const total = brigadeiro + nutella;
+  const total = pedidos.brigadeiro + pedidos.nutella;
 
   if (total === 0) {
-    alert("Escolha pelo menos 1 cookie 🍪");
+    alert("Por favor, selecione ao menos um item para prosseguir com o pedido.");
     return;
   }
 
-  let msg = "Olá! Quero pedir:%0A";
+  let msg = "Olá. Gostaria de realizar o seguinte pedido:%0A%0A";
 
-  if (brigadeiro > 0)
-    msg += `🍫 Brigadeiro: ${brigadeiro}%0A`;
-
-  if (nutella > 0)
-    msg += `🥄 Nutella: ${nutella}%0A`;
+  if (pedidos.brigadeiro > 0) msg += `- ${pedidos.brigadeiro}x Brigadeiro%0A`;
+  if (pedidos.nutella > 0) msg += `- ${pedidos.nutella}x Nutella%0A`;
 
   const numero = "5519992566385";
   window.open(`https://wa.me/${numero}?text=${msg}`, "_blank");
